@@ -1,0 +1,38 @@
+6. PL/SQL – Procedure for Grade Categorization
+-- Create tables for student marks and results
+CREATE TABLE stud_marks(
+  name VARCHAR(30),
+  total_marks INT
+);
+
+CREATE TABLE result(
+  roll INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(30),
+  class VARCHAR(30)
+);
+
+-- Procedure to categorize grades
+DELIMITER //
+CREATE PROCEDURE proc_grade(IN sname VARCHAR(30), IN marks INT)
+BEGIN
+  DECLARE cat VARCHAR(30);
+  IF marks BETWEEN 990 AND 1500 THEN
+    SET cat='Distinction';
+  ELSEIF marks BETWEEN 900 AND 989 THEN
+    SET cat='First Class';
+  ELSEIF marks BETWEEN 825 AND 899 THEN
+    SET cat='Higher Second Class';
+  ELSE
+    SET cat='Fail';
+  END IF;
+  INSERT INTO result(name,class) VALUES(sname,cat);
+END;
+//
+DELIMITER ;
+
+-- Call procedure
+CALL proc_grade('Aditya',1200);
+CALL proc_grade('Ravi',950);
+CALL proc_grade('Kiran',870);
+
+SELECT * FROM result;

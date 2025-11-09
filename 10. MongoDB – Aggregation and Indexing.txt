@@ -1,0 +1,15 @@
+10. MongoDB – Aggregation and Indexing
+// Use database
+use bankDB
+
+// Group by city and sum balance
+db.customer.aggregate([
+  {$group:{_id:"$city",totalBalance:{$sum:"$balance"}}}
+])
+
+// Sort by balance descending
+db.customer.aggregate([{$sort:{balance:-1}}])
+
+// Create and view indexes
+db.customer.createIndex({name:1})
+db.customer.getIndexes()

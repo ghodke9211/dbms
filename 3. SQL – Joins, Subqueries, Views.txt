@@ -1,0 +1,76 @@
+3. SQL – Joins, Subqueries, Views
+-- Create student_mark table
+CREATE TABLE student_mark(
+  rollno INT PRIMARY KEY,
+  name VARCHAR(30),
+  marks INT,
+  branch VARCHAR(30)
+);
+
+-- Insert data into student_mark
+INSERT INTO student_mark VALUES
+(1,'Ravi',90,'Computer'),
+(2,'Vedika',70,'Computer'),
+(3,'Aarush',95,'IT'),
+(4,'Jyoti',60,'IT');
+
+-- Display students with marks greater than 70
+SELECT * FROM student_mark WHERE marks>70;
+
+-- Display students with marks less than 70
+SELECT * FROM student_mark WHERE marks<70;
+
+-- Select student by name and marks
+SELECT * FROM student_mark WHERE marks=70 AND name='Vedika';
+
+-- Update name
+UPDATE student_mark SET name='Sachin' WHERE name='Ravi';
+
+-- Delete a record
+DELETE FROM student_mark WHERE name='Aarush';
+
+-- Find maximum marks
+SELECT MAX(marks) FROM student_mark;
+
+-- Group by branch
+SELECT branch,
+MIN(marks),MAX(marks),AVG(marks),SUM(marks),COUNT(*)
+FROM student_mark GROUP BY branch;
+
+-- Create student_info table
+CREATE TABLE student_info(
+  rollno INT PRIMARY KEY,
+  name VARCHAR(30),
+  address VARCHAR(30)
+);
+
+-- Insert data into student_info
+INSERT INTO student_info VALUES
+(1,'Ravi','Nashik'),
+(2,'Vedika','Nashik'),
+(5,'Tushar','Pune'),
+(6,'Varsha','Mumbai');
+
+-- INNER JOIN example
+SELECT s.rollno,s.name,s.marks,i.address
+FROM student_mark s
+INNER JOIN student_info i ON s.rollno=i.rollno;
+
+-- RIGHT JOIN example
+SELECT s.rollno,s.name,s.marks,i.address
+FROM student_mark s
+RIGHT JOIN student_info i ON s.rollno=i.rollno;
+
+-- LEFT JOIN example
+SELECT s.rollno,s.name,s.marks,i.address
+FROM student_mark s
+LEFT JOIN student_info i ON s.rollno=i.rollno;
+
+-- FULL OUTER JOIN (using UNION)
+SELECT s.rollno,s.name,s.marks,i.address
+FROM student_mark s
+LEFT JOIN student_info i ON s.rollno=i.rollno
+UNION
+SELECT s.rollno,s.name,s.marks,i.address
+FROM student_mark s
+RIGHT JOIN student_info i ON s.rollno=i.rollno;

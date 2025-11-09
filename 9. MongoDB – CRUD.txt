@@ -1,0 +1,28 @@
+9. MongoDB – CRUD
+// Use database
+use bankDB
+
+// Insert documents
+db.customer.insertMany([
+  {acc_no:1,name:"Ram",balance:10000,city:"Pune"},
+  {acc_no:2,name:"Ravi",balance:25000,city:"Nasik"},
+  {acc_no:3,name:"Sachin",balance:30000,city:"Mumbai"}
+])
+
+// Display all
+db.customer.find()
+
+// Update record
+db.customer.updateOne({name:"Ram"},{$set:{balance:12000}})
+
+// Delete record
+db.customer.deleteOne({name:"Ravi"})
+
+// Find customers with balance > 15000
+db.customer.find({balance:{$gt:15000}})
+
+// Find customers from Pune OR balance > 20000
+db.customer.find({$or:[{city:"Pune"},{balance:{$gt:20000}}]})
+
+// Save a new record
+db.customer.save({acc_no:4,name:"Dipak",balance:18000,city:"Pune"})

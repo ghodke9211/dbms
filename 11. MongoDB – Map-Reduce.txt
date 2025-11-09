@@ -1,0 +1,23 @@
+11. MongoDB – Map-Reduce
+// Use database
+use bankDB
+
+// Map function
+var mapFunction = function() {
+  emit(this.city,this.balance);
+};
+
+// Reduce function
+var reduceFunction = function(key,values) {
+  return Array.sum(values);
+};
+
+// Run map-reduce
+db.customer.mapReduce(
+  mapFunction,
+  reduceFunction,
+  {out:"total_balance_per_city"}
+);
+
+// Display result
+db.total_balance_per_city.find();

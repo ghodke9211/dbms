@@ -1,0 +1,94 @@
+-- ==========================================
+-- PRACTICAL 2: SQL DDL and DML
+-- ==========================================
+
+-- I. Create Table: Customer
+CREATE TABLE customer (
+  acc_no INT PRIMARY KEY,
+  name VARCHAR(50),
+  balance INT,
+  city VARCHAR(50)
+);
+
+-- II. Insert Records
+INSERT INTO customer VALUES
+(1, 'Ram', 10000, 'Pune'),
+(2, 'Ravi', 25000, 'Nasik'),
+(3, 'Sachin', 30000, 'Mumbai');
+
+-- III. Create Loan Table and Insert Records
+CREATE TABLE loan (
+  loan_no INT PRIMARY KEY,
+  name VARCHAR(50),
+  loan_amt INT
+);
+
+INSERT INTO loan VALUES
+(1, 'Ram', 10000),
+(2, 'Ravi', 50000),
+(4, 'Dipak', 40000);
+
+-- ==========================================
+-- III. SET OPERATIONS
+-- ==========================================
+
+-- 1) Customer having account OR loan
+SELECT name FROM customer
+UNION
+SELECT name FROM loan;
+
+-- 2) Customer having account AND loan
+SELECT name FROM customer
+INTERSECT
+SELECT name FROM loan;
+
+-- 3) Customer having account but NO loan
+SELECT name FROM customer
+MINUS
+SELECT name FROM loan;
+
+-- ==========================================
+-- IV. VIEWS
+-- ==========================================
+
+-- View: customers having balance > 20000
+CREATE VIEW high_balance AS
+SELECT * FROM customer WHERE balance > 20000;
+
+SELECT * FROM high_balance;
+
+-- View: customers from Nasik with balance > 20000
+CREATE VIEW nasik_balance AS
+SELECT * FROM customer
+WHERE city = 'Nasik' AND balance > 20000;
+
+SELECT * FROM nasik_balance;
+
+-- ==========================================
+-- V. INDEXES
+-- ==========================================
+
+-- Create index on name
+CREATE INDEX idx_name ON customer(name);
+
+-- Create composite index on acc_no and name
+CREATE INDEX idx_acc_name ON customer(acc_no, name);
+
+-- ==========================================
+-- VI. ORDER BY QUERIES
+-- ==========================================
+
+-- Customers in ascending order of balance
+SELECT * FROM customer ORDER BY balance ASC;
+
+-- Borrowers in descending order of loan amount
+SELECT * FROM loan ORDER BY loan_amt DESC;
+
+-- ==========================================
+-- VII. SYNONYM (MySQL equivalent: ALIAS)
+-- Calculate and display interest for 20 years at 5% annual
+SELECT name AS borrower_name,
+       loan_amt AS principal,
+       loan_amt * POWER(1 + 0.05, 20) - loan_amt AS total_interest
+FROM loan;
+

@@ -1,0 +1,25 @@
+5. PL/SQL – Area of Circle
+-- Create table for storing area details
+CREATE TABLE areas(
+  radius INT,
+  area FLOAT,
+  diameter FLOAT,
+  circumference FLOAT
+);
+
+-- Procedure to calculate area, diameter and circumference
+DELIMITER //
+CREATE PROCEDURE calc_area()
+BEGIN
+  DECLARE r INT DEFAULT 5;
+  WHILE r<=9 DO
+    INSERT INTO areas VALUES(r,3.14*r*r,2*r,2*3.14*r);
+    SET r=r+1;
+  END WHILE;
+END;
+//
+DELIMITER ;
+
+-- Call procedure
+CALL calc_area();
+SELECT * FROM areas;

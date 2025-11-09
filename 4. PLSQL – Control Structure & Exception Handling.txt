@@ -1,0 +1,49 @@
+4. PL/SQL – Control Structure & Exception Handling
+-- Create borrower table
+CREATE TABLE borrower(
+  rollno INT,
+  name VARCHAR(30),
+  doi DATE,
+  book VARCHAR(30),
+  status CHAR(1)
+);
+
+-- Create fine table
+CREATE TABLE fine(
+  rollno INT,
+  fdate DATE,
+  amt INT
+);
+
+-- Insert initial data
+INSERT INTO borrower VALUES(1,'Ravi','2025-10-10','DBMS','I');
+
+-- Procedure to return book and calculate fine
+DELIMITER //
+CREATE PROCEDURE return_book(IN p_roll INT, IN p_book VARCHAR(30))
+BEGIN
+  DECLARE v_days INT;
+  DECLARE v_fine INT DEFAULT 0;
+
+  SELECT DATEDIFF(CURDATE(), doi) INTO v_days
+  FROM borrower WHERE rollno=p_roll AND book=p_book;
+
+  IF v_days BETWEEN 15 AND 30 THEN
+    SET v_fine=v_days*5;
+  ELSEIF v_days>30 THEN
+    SET v_fine=v_days*50;
+  END IF;
+
+  UPDATE borrower SET status='R'
+  WHERE rollno=p_roll AND book=p_book;
+
+  IF v_fine>0 THEN
+    INSERT INTO fine VALUES(p_roll,CURDATE(),v_fine);
+  END IF;
+END;
+//
+DELIMITER ;
+
+-- Call procedure
+CALL return_book(1,'DBMS');
+SELECT * FROM fine;

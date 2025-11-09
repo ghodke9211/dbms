@@ -1,0 +1,35 @@
+7. PL/SQL – Parameterized Cursor Merge
+-- Create old and new rollcall tables
+CREATE TABLE o_rollcall(rollno INT,name VARCHAR(30));
+CREATE TABLE n_rollcall(rollno INT,name VARCHAR(30));
+
+-- Insert records
+INSERT INTO o_rollcall VALUES(1,'Ravi'),(2,'Vedika');
+INSERT INTO n_rollcall VALUES(2,'Vedika'),(3,'Aarush');
+
+-- Procedure to merge rollcalls using cursor
+DELIMITER //
+CREATE PROCEDURE merge_roll()
+BEGIN
+  DECLARE done INT DEFAULT 0;
+  DECLARE v_roll INT;
+  DECLARE v_name VARCHAR(30);
+  DECLARE c CURSOR FOR SELECT rollno,name FROM n_rollcall;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done=1;
+
+  OPEN c;
+  read_loop: LOOP
+    FETCH c INTO v_roll,v_name;
+    IF done=1 THEN LEAVE read_loop; END IF;
+    IF NOT EXISTS(SELECT * FROM o_rollcall WHERE rollno=v_roll) THEN
+      INSERT INTO o_rollcall VALUES(v_roll,v_name);
+    END IF;
+  END LOOP;
+  CLOSE c;
+END;
+//
+DELIMITER ;
+
+-- Call procedure
+CALL merge_roll();
+SELECT * FROM o_rollcall;
